@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightVote | Advanced Polling Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <!-- POLL VOTING PAGE (Public) -->
+    <div id="poll-voting-page" class="poll-voting-container" style="display:none;">
+        <div class="poll-voting-header">
+            <div class="logo" onclick="goHome()">Bright<span>Vote</span></div>
+            <button class="btn-outline" onclick="goHome()">← Back to Home</button>
+        </div>
+        <div class="poll-voting-content">
+            <div id="poll-voting-card" class="poll-voting-card">
+                <h1 id="vote-poll-title"></h1>
+                <p id="vote-poll-desc"></p>
+                <div id="vote-poll-options" class="vote-options"></div>
+                <div id="vote-confirmation" style="display:none;" class="vote-confirmation">
+                    <p>✅ <strong>Your vote has been recorded!</strong></p>
+                    <p>Thank you for participating in this poll.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PERSISTENT TOP NAVBAR (For logged in users) -->
+    <nav id="top-navbar" class="top-navbar" style="display:none;">
+        <div class="navbar-left">
+            <div class="logo" onclick="showView('home')">Bright<span>Vote</span></div>
+        </div>
+        <div class="navbar-right">
+            <div class="navbar-center">
+                <a href="#pricing-section" onclick="goToInformationSection('pricing-section'); return false;">Pricing</a>
+                <a href="#faq-section" onclick="goToInformationSection('faq-section'); return false;">FAQ</a>
+                <a href="#contact-section" onclick="goToInformationSection('contact-section'); return false;">Contact</a>
+            </div>
+            <div class="profile-container">
+                <div class="header-avatar-circle" onclick="toggleDropdown(); return false;">
+                    <img src="https://ui-avatars.com/api/?name=Guest&background=ff5c00&color=fff" id="header-avatar-img">
+                </div>
+                <div id="profile-dropdown" class="dropdown-menu">
+                    <div class="dropdown-header">
+                        <strong id="drop-user-name">Guest User</strong>
+                        <p id="drop-user-plan" class="dropdown-plan">Starter Plan</p>
+                    </div>
+                    <button onclick="toggleTheme(); return false;">🌓 Toggle Theme</button>
+                    <hr>
+                    <button class="logout-btn" onclick="logout(); return false;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LANDING PAGE (Before Auth) -->
+    <div id="landing-page" class="landing-container">
+        <nav class="landing-navbar">
+            <div class="logo">Bright<span>Vote</span></div>
+            <div class="nav-links">
+                <a href="#demo-section" onclick="scrollToSection('demo-section'); return false;">Demo</a>
+                <a href="#pricing-section" onclick="scrollToSection('pricing-section'); return false;">Pricing</a>
+                <a href="#faq-section" onclick="scrollToSection('faq-section'); return false;">FAQ</a>
+                <a href="#contact-section" onclick="scrollToSection('contact-section'); return false;">Contact</a>
+                <button class="btn-primary" onclick="showAuthModal(); return false;">Get Started</button>
+            </div>
+        </nav>
+
+        <div class="landing-hero">
+            <h1>Create a poll <br><span>in seconds</span></h1>
+            <p>Want to ask your friends where to go Friday night? Create a poll and get answers in no time.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary landing-cta" onclick="showAuthModal(); return false;">Create a poll</button>
+                <button class="btn-outline" onclick="scrollToSection('demo-section'); return false;">Live Demo</button>
+            </div>
+            <p class="no-signup">No signup required</p>
+        </div>
+
+        <!-- DEMO SECTION -->
+        <section id="demo-section" class="landing-section">
+            <h2>Try It Live</h2>
+            <div class="demo-container">
+                <div class="demo-card-landing straw-demo">
+                    <h3>🗳️ Straw Poll Demo</h3>
+                    <p>Fast simple voting</p>
+                    <div id="landing-demo-straw" class="demo-straw-buttons">
+                        <button class="btn-demo-opt">🎨 Design</button>
+                        <button class="btn-demo-opt">⚡ Speed</button>
+                        <button class="btn-demo-opt">🔒 Security</button>
+                    </div>
+                    <div id="landing-demo-straw-results" style="display:none;" class="demo-results">
+                        <p>✅ <strong>Vote Recorded!</strong></p>
+                    </div>
+                </div>
+
+                <div class="demo-card-landing image-demo">
+                    <h3>🖼️ Image Poll Demo</h3>
+                    <p>Vote on images</p>
+                    <div id="landing-demo-image" class="image-options">
+                        <button class="image-option-btn">
+                            <div class="demo-image">🌆</div>
+                            <span>Sunset</span>
+                        </button>
+                        <button class="image-option-btn">
+                            <div class="demo-image">🌅</div>
+                            <span>Sunrise</span>
+                        </button>
+                    </div>
+                    <div id="landing-demo-image-results" style="display:none;" class="demo-results">
+                        <p>✅ <strong>Vote Recorded!</strong></p>
+                    </div>
+                </div>
+
+                <div class="demo-card-landing political-demo">
+                    <h3>📊 Political Poll Demo</h3>
+                    <p>Comparison bars</p>
+                    <div id="landing-demo-political" class="political-options">
+                        <div class="political-row">
+                            <span style="font-weight: 600; min-width: 100px;">Climate Change</span>
+                            <div class="political-buttons" style="flex: 1; display: flex; gap: 8px;">
+                                <button class="btn-political agree">✓ Agree</button>
+                                <button class="btn-political neutral">= Neutral</button>
+                                <button class="btn-political disagree">✗ Disagree</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="landing-demo-political-results" style="display:none;" class="demo-results">
+                        <p>✅ <strong>Vote Recorded!</strong></p>
+                    </div>
+                </div>
+
+                <div class="demo-card-landing class-demo">
+                    <h3>🎓 Class Poll Demo</h3>
+                    <p>Vote & see results</p>
+                    <div id="landing-demo-class" class="class-options">
+                        <button class="btn-demo-class">🐍 Python</button>
+                        <button class="btn-demo-class">⚡ JavaScript</button>
+                    </div>
+                    <div id="landing-demo-class-results" style="display:none;" class="demo-results">
+                        <p>✅ <strong>Vote Recorded!</strong></p>
+                    </div>
+                </div>
+
+                <div class="demo-card-landing wheel-demo">
+                    <h3>🎡 Spin the Wheel Demo</h3>
+                    <p>Interactive spinning</p>
+                    <div id="landing-demo-wheel" class="wheel-options">
+                        <canvas id="wheelCanvas" width="150" height="150" style="cursor: pointer;"></canvas>
+                        <p style="text-align: center; color: #64748b; margin-top: 10px; font-size: 0.9rem;">Click to spin and vote</p>
+                    </div>
+                    <div id="landing-demo-wheel-results" style="display:none;" class="demo-results">
+                        <p>✅ <strong>Vote Recorded!</strong></p>
+                    </div>
+                </div>
+
+                <div class="demo-card-landing quiz-demo">
+                    <h3>🎯 Quiz Poll Demo</h3>
+                    <p>Single question quiz</p>
+                    <div id="landing-demo-quiz" class="quiz-options">
+                        <button class="quiz-option-btn">Option A</button>
+                        <button class="quiz-option-btn">Option B</button>
+                        <button class="quiz-option-btn">Option C</button>
+                        <button class="quiz-option-btn">Option D</button>
+                    </div>
+                    <div id="landing-demo-quiz-results" style="display:none;" class="demo-results">
+                        <p>✅ <strong>Vote Recorded!</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <section id="pricing-section" class="landing-section">
+            <h2>Simple Pricing</h2>
+            <div class="price-grid">
+                <div class="p-card">
+                    <h3>Starter</h3>
+                    <p class="price">$0</p>
+                    <ul>
+                        <li>✓ 5 Active Polls</li>
+                        <li>✓ Basic Results</li>
+                        <li>✓ Public Sharing</li>
+                    </ul>
+                </div>
+                <div class="p-card premium">
+                    <h3>Professional</h3>
+                    <p class="price">$12<span>/month</span></p>
+                    <ul>
+                        <li>✓ Unlimited Polls</li>
+                        <li>✓ Advanced Analytics</li>
+                        <li>✓ Custom Themes</li>
+                        <li>✓ Priority Support</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq-section" class="landing-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h4>Is it free?</h4>
+                    <p>Yes! Our basic plan is free forever. You get 5 active polls and can share them with anyone.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I share my polls?</h4>
+                    <p>Absolutely! Generate a unique link for each poll and share it with anyone. Voters don't need an account.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can voters vote multiple times?</h4>
+                    <p>By default, voters can only vote once per poll. However, you can enable multiple voting in poll settings.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How are results displayed?</h4>
+                    <p>Results update in real-time with percentage breakdowns and vote counts for each option.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I edit a poll after creation?</h4>
+                    <p>Yes, you can edit poll titles, descriptions, and settings anytime from your workspace.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How long do polls stay active?</h4>
+                    <p>Polls remain active indefinitely until you choose to close or delete them.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact-section" class="landing-section">
+            <h2>Get in Touch</h2>
+            <div class="contact-card">
+                <form onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <input type="text" id="contact-name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="contact-email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="contact-message" placeholder="How can we help?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary-full">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="landing-footer">
+            <p>&copy; 2024 BrightVote. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-overlay" class="overlay" style="display: none;">
+        <div class="auth-modal-modern">
+            <button class="auth-modal-close" onclick="closeAuthModal(); return false;">×</button>
+            <div class="auth-container">
+                <div id="login-box" class="auth-box active">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to your BrightVote account</p>
+                    </div>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="l-email" placeholder="demo@brightvote.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="l-pass" placeholder="password" required>
+                        </div>
+                        <button type="submit" class="btn-primary-full">Sign In</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <span class="auth-link" onclick="switchAuth('reg'); return false;">Create one</span></p>
+                        <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 8px;"><strong>Demo:</strong> demo@brightvote.com / password</p>
+                    </div>
+                </div>
+
+                <div id="reg-box" class="auth-box">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join BrightVote and start polling</p>
+                    </div>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" id="r-fname" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" id="r-lname" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="r-email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="r-pass" placeholder="Create a password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" id="r-confirm" placeholder="Confirm your password" required>
+                        </div>
+                        <button type="submit" class="btn-primary-full">Create Account</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <span class="auth-link" onclick="switchAuth('login'); return false;">Sign in</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP SHELL (After Auth) -->
+    <div id="app-shell" style="display: none;">
+        <aside class="sidebar">
+            <div class="side-top">
+                <nav>
+                    <button class="nav-link active" onclick="showView('home'); return false;">🏠 Home</button>
+                    <button class="nav-link" onclick="showView('workspace'); return false;">📁 My Workspace</button>
+                    <button class="nav-link" onclick="showView('shared'); return false;">🔗 Shared with Me</button>
+                    <button class="nav-link" onclick="showView('templates'); return false;">✨ Templates</button>
+                    <button class="nav-link" onclick="showView('information'); return false;">ℹ️ Information</button>
+                    <button class="nav-link" id="admin-nav-link" onclick="showView('admin'); return false;" style="display:none; color:#ff5c00;">⚙️ Admin</button>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main-content" id="main-scroll">
+            <!-- HOME VIEW -->
+            <section id="view-home" class="view">
+                <div class="home-hero">
+                    <h1>Create a poll <br><span>in seconds</span></h1>
+                    <p>Want to ask your friends where to go Friday night? Create a poll and get answers in no time.</p>
+                    <div class="hero-buttons-home">
+                        <button class="btn-primary landing-cta" onclick="showView('templates'); return false;">Create a poll</button>
+                    </div>
+                </div>
+
+                <div class="scroll-wall">
+                    <div class="info-block">
+                        <div class="info-text">
+                            <span class="badge">Professional</span>
+                            <h2 id="pol-title">Political Sentiment</h2>
+                            <p id="pol-desc">Measure public approval ratings and demographic shifts using our matrix-logic polls.</p>
+                        </div>
+                        <div class="info-visual pol-bg" id="pol-image"></div>
+                    </div>
+                    <div class="info-block reverse">
+                        <div class="info-text">
+                            <span class="badge">Social</span>
+                            <h2 id="str-title">Quick Straw Polls</h2>
+                            <p id="str-desc">The fastest way to get a non-binding "temperature check" of any group instantly.</p>
+                        </div>
+                        <div class="info-visual str-bg" id="str-image"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-information" class="view" style="display:none;">
+                <div class="view-header">
+                    <h1>Information</h1>
+                    <p>Pricing, frequently asked questions, and contact.</p>
+                </div>
+
+                <section id="pricing-section" class="app-section">
+                    <h2>Simple Pricing</h2>
+                    <div class="price-grid">
+                        <div class="p-card">
+                            <h3>Starter</h3>
+                            <p class="price">$0</p>
+                            <ul>
+                                <li>✓ 5 Active Polls</li>
+                                <li>✓ Basic Results</li>
+                                <li>✓ Public Sharing</li>
+                            </ul>
+                        </div>
+                        <div class="p-card premium">
+                            <h3>Professional</h3>
+                            <p class="price">$12<span>/month</span></p>
+                            <ul>
+                                <li>✓ Unlimited Polls</li>
+                                <li>✓ Advanced Analytics</li>
+                                <li>✓ Custom Themes</li>
+                                <li>✓ Priority Support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="faq-section" class="app-section">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <h4>Is it free?</h4>
+                            <p>Yes! Our basic plan is free forever.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Can I share my polls?</h4>
+                            <p>Absolutely! Generate a unique link for each poll.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Can voters vote multiple times?</h4>
+                            <p>By default, voters can only vote once per poll.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>How are results displayed?</h4>
+                            <p>Results update in real-time with percentages.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Can I edit a poll?</h4>
+                            <p>Yes, you can edit polls anytime from your workspace.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>How long do polls stay active?</h4>
+                            <p>Polls remain active until you delete them.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="contact-section" class="app-section">
+                    <h2>Get in Touch</h2>
+                    <div class="contact-card">
+                        <form onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <input type="text" id="contact-name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="contact-email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="contact-message" placeholder="How can we help?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary-full">Send Message</button>
+                        </form>
+                    </div>
+                </section>
+            </section>
+
+            <!-- WORKSPACE VIEW -->
+            <section id="view-workspace" class="view" style="display:none;">
+                <div class="view-header">
+                    <h1>My Workspace</h1>
+                    <button class="btn-primary" onclick="showView('templates'); return false;" style="float:right;">Create Poll</button>
+                </div>
+                <div id="poll-list" class="grid-list">
+                    <p>No active polls. Go to templates to start one!</p>
+                </div>
+            </section>
+
+            <!-- SHARED WITH ME VIEW -->
+            <section id="view-shared" class="view" style="display:none;">
+                <div class="view-header">
+                    <h1>Shared with Me</h1>
+                    <p>Polls shared by others that you can edit</p>
+                </div>
+                <div id="shared-poll-list" class="grid-list">
+                    <p>No polls shared with you yet.</p>
+                </div>
+            </section>
+            
+            <!-- TEMPLATES VIEW -->
+            <section id="view-templates" class="view" style="display:none;">
+                <div class="view-header">
+                    <h1>Templates</h1>
+                    <p>Choose a starting point for your poll.</p>
+                </div>
+
+                <div class="template-grid">
+                    <div class="template-card straw-template-card">
+                        <div class="t-preview t-blue">
+                            <div class="t-mock">
+                                <div class="t-line" style="width: 80%"></div>
+                                <div class="t-box"></div>
+                                <div class="t-box"></div>
+                            </div>
+                        </div>
+                        <div class="t-body">
+                            <h3>🗳️ Straw Poll</h3>
+                            <p>Fast and simple public voting.</p>
+                            <button class="t-btn t-btn-straw" onclick="handleUseTemplate('Straw Poll'); return false;">Use Template</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card image-template-card">
+                        <div class="t-preview t-pink">
+                            <div class="t-mock">
+                                <div class="t-line" style="width: 60%"></div>
+                                <div style="display:flex; gap:5px;">
+                                    <div class="t-img"></div>
+                                    <div class="t-img"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="t-body">
+                            <h3>🖼️ Image Poll</h3>
+                            <p>Let users vote on visual options.</p>
+                            <button class="t-btn t-btn-image" onclick="handleUseTemplate('Image Poll'); return false;">Use Template</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card political-template-card">
+                        <div class="t-preview t-purple">
+                            <div class="t-mock">
+                                <div class="t-line" style="width: 90%"></div>
+                                <div class="t-line" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div class="t-body">
+                            <h3>📊 Political Poll</h3>
+                            <p>Comparison bars system.</p>
+                            <button class="t-btn t-btn-political" onclick="handleUseTemplate('Political Poll'); return false;">Use Template</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card class-template-card">
+                        <div class="t-preview t-green">
+                            <div class="t-mock">
+                                <div class="t-line" style="width: 70%"></div>
+                                <div style="display:flex; gap:5px;">
+                                    <div class="t-box" style="flex:1;"></div>
+                                    <div class="t-box" style="flex:1;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="t-body">
+                            <h3>🎓 Class Poll</h3>
+                            <p>Vote and ranked results.</p>
+                            <button class="t-btn t-btn-class" onclick="handleUseTemplate('Class Poll'); return false;">Use Template</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card wheel-template-card">
+                        <div class="t-preview t-orange">
+                            <div class="t-mock">
+                                <div style="text-align: center; padding: 20px;">
+                                    <div style="font-size: 2.5rem;">🎡</div>
+                                    <div class="t-line" style="width: 60%; margin: 10px auto;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="t-body">
+                            <h3>🎡 Spin the Wheel</h3>
+                            <p>Interactive spinning wheel poll.</p>
+                            <button class="t-btn t-btn-wheel" onclick="handleUseTemplate('Spin the Wheel'); return false;">Use Template</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card quiz-template-card">
+                        <div class="t-preview t-red">
+                            <div class="t-mock">
+                                <div class="t-line" style="width: 100%"></div>
+                                <div class="t-box"></div>
+                                <div class="t-box"></div>
+                                <div class="t-box"></div>
+                            </div>
+                        </div>
+                        <div class="t-body">
+                            <h3>🎯 Quiz Poll</h3>
+                            <p>Single question multiple choice.</p>
+                            <button class="t-btn t-btn-quiz" onclick="handleUseTemplate('Quiz Poll'); return false;">Use Template</button>
+                        </div>
+                    </div>
+
+                    <div class="template-card textanswer-template-card">
+                        <div class="t-preview t-cyan">
+                            <div class="t-mock">
+                                <div class="t-line" style="width: 100%"></div>
+                                <div class="t-line" style="width: 100%; height: 40px;"></div>
+                            </div>
+                        </div>
+                        <div class="t-body">
+                            <h3>📝 Text Answer</h3>
+                            <p>Collect open-ended responses.</p>
+                            <button class="t-btn t-btn-textanswer" onclick="handleUseTemplate('Text Answer Poll'); return false;">Use Template</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ADMIN PANEL -->
+            <section id="view-admin" class="view" style="display:none;">
+                <div class="view-header">
+                    <h1>Admin Panel</h1>
+                    <p>Manage website content and images</p>
+                </div>
+
+                <div class="admin-container">
+                    <div class="admin-card">
+                        <h3>Political Sentiment Section</h3>
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="pol-title-input" placeholder="Political Sentiment">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="pol-desc-input" placeholder="Enter description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Background Image URL</label>
+                            <input type="text" id="pol-image-input" placeholder="Paste image URL">
+                            <div class="image-preview" id="pol-preview"></div>
+                        </div>
+                        <button class="btn-primary" onclick="savePoliticalSection(); return false;">Save Changes</button>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Quick Straw Polls Section</h3>
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="str-title-input" placeholder="Quick Straw Polls">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="str-desc-input" placeholder="Enter description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Background Image URL</label>
+                            <input type="text" id="str-image-input" placeholder="Paste image URL">
+                            <div class="image-preview" id="str-preview"></div>
+                        </div>
+                        <button class="btn-primary" onclick="saveStrawSection(); return false;">Save Changes</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- POLL CREATION MODAL -->
+            <div id="poll-creation-modal" class="modal" style="display:none;">
+                <div class="modal-content" id="modal-content-wrapper">
+                    <div class="modal-header">
+                        <h2 id="poll-modal-title">Create New Poll</h2>
+                        <button class="modal-close" onclick="closePollModal(); return false;">×</button>
+                    </div>
+                    <form id="poll-form" onsubmit="savePoll(event)">
+                        <div class="form-group">
+                            <label>Poll Title</label>
+                            <input type="text" id="poll-title" placeholder="e.g., Where should we eat?" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Poll Description (Optional)</label>
+                            <textarea id="poll-description" placeholder="Add context or details..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Poll Options</label>
+                            <div id="poll-options-container"></div>
+                            <button type="button" class="btn-secondary" onclick="addPollOption(); return false;">+ Add Option</button>
+                        </div>
+
+                        <div class="form-group" id="allow-multiple-group">
+                            <label>
+                                <input type="checkbox" id="poll-allow-multiple">
+                                Allow multiple selections
+                            </label>
+                        </div>
+
+                        <div class="form-group" id="custom-colors-group" style="display:none;">
+                            <label>Customize Colors</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <div>
+                                    <label>Primary Color</label>
+                                    <input type="color" id="poll-primary-color" value="#0066ff">
+                                </div>
+                                <div>
+                                    <label>Secondary Color</label>
+                                    <input type="color" id="poll-secondary-color" value="#ff5c00">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="wheel-options-group" style="display:none;">
+                            <label>Wheel Size</label>
+                            <select id="poll-wheel-size">
+                                <option value="small">Small (150px)</option>
+                                <option value="medium" selected>Medium (200px)</option>
+                                <option value="large">Large (250px)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="matrix-options-group" style="display:none;">
+                            <label>Matrix Scale Options</label>
+                            <input type="text" id="poll-matrix-options" placeholder="e.g., Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree" value="Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree">
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn-outline" onclick="closePollModal(); return false;">Cancel</button>
+                            <button type="submit" class="btn-primary">Create Poll</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SHARE POLL MODAL -->
+            <div id="share-poll-modal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Share Poll</h2>
+                        <button class="modal-close" onclick="closeShareModal(); return false;">×</button>
+                    </div>
+                    <div style="padding: 30px;">
+                        <div style="margin-bottom: 30px;">
+                            <h3>Public Voting Link</h3>
+                            <p style="color: #64748b; margin-bottom: 12px;">Share this link to let others vote:</p>
+                            <div class="share-link-container">
+                                <input type="text" id="share-link-input" readonly>
+                                <button type="button" class="btn-primary" onclick="copyShareLink('public'); return false;">Copy Link</button>
+                            </div>
+                            <p id="share-confirmation-public" style="color: var(--success); display: none; margin-top: 10px;">✅ Link copied!</p>
+                        </div>
+
+                        <div style="border-top: 1px solid var(--border); padding-top: 20px;">
+                            <h3>Share for Editing</h3>
+                            <p style="color: #64748b; margin-bottom: 12px;">Share this link to give editing access:</p>
+                            <div class="share-link-container">
+                                <input type="text" id="share-edit-link-input" readonly>
+                                <button type="button" class="btn-primary" onclick="copyShareLink('edit'); return false;">Copy Link</button>
+                            </div>
+                            <p id="share-confirmation-edit" style="color: var(--success); display: none; margin-top: 10px;">✅ Link copied!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHARED POLL EDITOR MODAL -->
+            <div id="shared-editor-modal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Edit Shared Poll</h2>
+                        <button class="modal-close" onclick="closeSharedEditorModal(); return false;">×</button>
+                    </div>
+                    <form id="shared-poll-form" onsubmit="saveSharedPoll(event)">
+                        <div style="padding: 30px;">
+                            <div class="form-group">
+                                <label>Poll Title</label>
+                                <input type="text" id="shared-poll-title" placeholder="Poll Title" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Poll Description</label>
+                                <textarea id="shared-poll-description" placeholder="Poll Description"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Options</label>
+                                <div id="shared-poll-options"></div>
+                            </div>
+
+                            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                                <button type="button" class="btn-outline" onclick="closeSharedEditorModal(); return false;">Cancel</button>
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
